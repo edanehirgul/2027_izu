@@ -17,6 +17,9 @@ relationship braching out from a single point.
  tree within the main tree.
 -Depth (of a node): The number of edges on the longest path from the
 root to any leaf node.
+-Height:(of a tree): The number of nodes along the longest 
+path from the root node down to the farthest leaf node.
+ Always calculate from the bottom up.
 
 ----    Where do we use trees?
  -Hierarchical Representation: Perfect for modeling real-world hierarchies
@@ -236,4 +239,11 @@ void inOrderTraversal(struct Node *root)
    }
 }
 
-// To be cont..
+void postOrderTraversal(struct Node *root)
+{
+   if(root!=NULL){
+      postOrderTraversal(root->left);
+      postOrderTraversal(root->right);
+      printf("%d", root->data);
+   }
+}
