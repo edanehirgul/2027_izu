@@ -1,3 +1,6 @@
+
+// İkinci kez yazıyorum
+
 #include <iostream>
 using namespace std;
 
@@ -9,10 +12,12 @@ public:
     Node *right;
 
     // Constructor
+
     Node(int x)
     {
         data = x;
-        left = right = nullptr;
+        left = nullptr;
+        right = nullptr;
     }
 };
 
@@ -27,21 +32,13 @@ public:
     {
         return f > r;
     }
+
     bool full()
     {
         return r == 99;
     }
-
-    void enqueue(Node *n)
-    {
-        if (full())
-        {
-            cout << "Queue Overflow!" << endl;
-        }
-        arr[++r] = n;
-    }
     Node *dequeue()
-    { // Döndürdüğü şey Node* (pointer) tipinde
+    {
         if (empty())
         {
             cout << "Queue Underflow!" << endl;
@@ -49,7 +46,20 @@ public:
         }
         return arr[f++];
     }
+
+    void enqueue(Node *n)
+    { // int x diyemezsin çünkü node ekliyoruz data değil
+        if (full())
+        {
+            cout << "Queue Oerflow!";
+            return;
+        }
+
+        arr[++r] = n; // node u queue ya koyduk
+    }
 };
+
+// Bu kısım zaten soruluyo
 
 class BinaryTree
 {
@@ -57,68 +67,86 @@ public:
     Node *root = nullptr;
 
     void insert(int x)
-    { // Write your code here
-        // Insert için önce gezmemiz gerekiyor  uygun yeri bul => insert
+    { // WRITE YOUR CODE HERE...
+        // Önce bi gezmen lazım nereye insert ediceğini bulman lzm
+
         Node *newNode = new Node(x);
         if (root == nullptr)
         {
             root = newNode;
             return;
         }
+
+        Queue q; // BT koymak için q objesi oluştu boş şu an
+        q.enqueue(root);
+
+        while (!q.empty())
+        {
+            Node *temp = q.dequeue(); // boş bi tempe eldeki node u koyuyoruz
+
+            if (temp->left == nullptr)
+            {
+                // boşa yerleştiriyoruz unutma
+                temp->left = newNode;
+                return;
+            }
+
+            else
+            {
+                q.enqueue(temp->left);
+                // sol doluysa sağa bakmak lazım iş bitmedi daha
+            }
+
+            if (temp->right == nullptr)
+            {
+                // boş => boşa node'u yerleştir
+                temp->right = newNode;
+                return;
+            }
+
+            else
+            {
+                q.enqueue(temp->right);
+                // q ya ekliyosun dolu ise o node'u traverse de kullanmak için
+            }
+        }
+    }
+
+    void BFS()
+    { // traverse yap + yazdır
+        // WRITE YOUR CODE HERE...
+        if (root == nullptr)
+        {
+            cout << "Tree is empty!" << endl;
+            return;
+            // Önce bi q nu oluştur ona göre gez.
+        }
         Queue q;
         q.enqueue(root);
 
         while (!q.empty())
         {
+            // Boş değilse içerdekileri temp e al
             Node *temp = q.dequeue();
-
-            if (temp->left == nullptr)
-            {
-                temp->left = newNode;
-                return;
-            }
-            else
-            {
-                q.enqueue(temp->left);
-            }
-            if (temp->right == nullptr)
-            {
-                temp->right = newNode;
-                return;
-            }
-            else
-            {
-                q.enqueue(temp->right);
-            }
-        }
-    }
-
-    void BFS() // Yeni eleman ekleme yok sadece dolanıyoruz
-    {          // Write your code here
-        if (root == nullptr)
-            return;
-        // Önce bir q nu oluştur içine root koy ona göre geziceksin
-        Queue q;
-        q.enqueue(root);
-
-        while (!q.empty())
-        { // Boş değilse içerdekileri temp e al
-            Node *temp = q.dequeue();
-            cout << temp->data << " ";
-
+            cout << temp->data << " " << endl;
+            // Bu saatten sonra boş değilse al onu q'ya koy
             if (temp->left != nullptr)
             {
                 q.enqueue(temp->left);
             }
-            if (temp->right != nullptr)
+
+            if (temp->right)
             {
                 q.enqueue(temp->right);
             }
         }
     }
+
+   
 };
 
-int main(){
+int main()
+{
 
     BinaryTree t;
     t.insert(10);
